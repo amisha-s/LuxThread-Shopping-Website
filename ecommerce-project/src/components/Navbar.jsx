@@ -4,9 +4,9 @@ import { IoSearch } from "react-icons/io5";
 import { GoHeartFill } from "react-icons/go";
 import { HiShoppingBag } from "react-icons/hi2";
 
-const Navbar = ({handleScroll , setSearch}) => {
+const Navbar = ({handleScroll , setSearch , scroll}) => {
   return (
-   <header className='bg-white fixed top-0 left-0 right-0'>
+   <header className={`bg-white fixed top-0 left-0 right-0 ${scroll ? 'shadow-lg' : '' }`}>
     <nav className='max-w-[1400px] mx-auto px-10 h-[14vh] flex items-center justify-between'>
         <a href='#' className='w-15 h-15 bg-zinc-100 flex rounded-full p-2'>
             <img src={Logo} alt='logo' className='w-full h-full object-contain'></img>
