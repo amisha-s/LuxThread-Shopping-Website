@@ -4,7 +4,7 @@ import { IoSearch } from "react-icons/io5";
 import { GoHeartFill } from "react-icons/go";
 import { HiShoppingBag } from "react-icons/hi2";
 
-const Navbar = () => {
+const Navbar = ({handleScroll}) => {
   return (
    <header className='bg-white fixed top-0 left-0 right-0'>
     <nav className='max-w-[1400px] mx-auto px-10 h-[14vh] flex items-center justify-between'>
@@ -14,7 +14,7 @@ const Navbar = () => {
         <div className='flex gap-x-5'>
             <div className='rounded-full p-1 border-2 border-blue-600 flex'>
                 <input type="text" name="search" id="search" placeholder='Search....' autoComplete='off'
-                className=' h-[5vh] pl-4 focus:outline-none' />
+                className=' h-[5vh] pl-4 focus:outline-none' onFocus={handleScroll}/>
                 <button className='flex justify-center items-center w-10 h-10 rounded-full  bg-blue-600  text-white texl-xl'>
                     <IoSearch/>
                 </button>
