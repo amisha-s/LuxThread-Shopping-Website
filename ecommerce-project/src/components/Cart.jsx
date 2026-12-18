@@ -2,7 +2,7 @@ import React from 'react'
 import Sweater from "../assets/sweater.png"
 import { FaMinus, FaPlus, FaTrash } from "react-icons/fa";
 
-const Cart = ({cart, handleShowCart}) => {
+const Cart = ({cart, handleShowCart , cartItems}) => {
   return (
     <div className={`flex flex-col justify-between gap-5 bg-zinc-100 fixed top-0 right-0 bottom-0 z-40 left-auto border-l border-zinc-300 w-[400px] py-7 ${cart ? 'fixed': 'hidden'}`} >
       <div className='px-10'>
@@ -10,19 +10,21 @@ const Cart = ({cart, handleShowCart}) => {
       </div>
 
       <div className='flex-1'>
-        <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
+      { cartItems.map((item)=>{
+        return(
+           <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
           <div className=' flex items-center  gap-3 w-20 h-20 '>
-            <img src={Sweater} className='w-full h-full object-contain'></img>
+            <img src={item.image} className='w-full h-full object-contain'></img>
           </div>
           <div className='flex-1'>
             <div className='flex justify-between'>
-              <h4 className='font-semibold text-zinc-800 text-lg'>Sweater</h4>
+              <h4 className='font-semibold text-zinc-800 text-lg'>{item.name}</h4>
               <button className='w-8 h-8 bg-red-600 rounded-full text-white flex justify-center items-center mr-[27px]'>
                 <FaTrash/>
               </button>
             </div>
             <div className='flex justify-between'>
-              <span>$0.00</span>
+              <span>${item.price}</span>
               <div className='flex gap-2 py-2'>
                 <button className='w-6 h-6 bg-blue-600 rounded-full text-white flex justify-center items-center text-[14px] cursor-pointer active:bg-blue-700'>
                 <FaMinus/>
@@ -35,6 +37,8 @@ const Cart = ({cart, handleShowCart}) => {
             </div>
           </div>
         </div>
+        )
+       })}
       </div>
 
       <div className='px-10 border-y border-zinc-300 pt-2'>

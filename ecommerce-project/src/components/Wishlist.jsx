@@ -2,7 +2,7 @@ import React from 'react'
 import Sweater from "../assets/sweater.png"
 import { FaMinus, FaPlus, FaTrash } from "react-icons/fa";
 
-const Wishlist = ({wishlist,handleShowWishlist}) => {
+const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
   return (
       <div className={`flex flex-col justify-between gap-5 bg-zinc-100 fixed top-0 right-0 bottom-0 z-40 left-auto border-l border-zinc-300 w-[400px] py-7 ${wishlist ? 'fixed':'hidden'}`} >
           <div className='px-10'>
@@ -10,24 +10,32 @@ const Wishlist = ({wishlist,handleShowWishlist}) => {
           </div>
     
           <div className='flex-1'>
-            <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
+            {wishlistItems.map((items)=>{
+                return(
+                    <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
               <div className=' flex items-center  gap-3 w-20 h-20 '>
-                <img src={Sweater} className='w-full h-full object-contain'></img>
+                <img src={items.image} className='w-full h-full object-contain'></img>
               </div>
               <div className='flex-1'>
-                <div className='flex justify-between'>
-                  <h4 className='font-semibold text-zinc-800 text-lg flex justify-center'>Sweater</h4>
+                <div>
+                       <div className='flex justify-between'>
+                  <h4 className='font-semibold text-zinc-800 text-lg flex justify-center'>{items.name}</h4>
                   <span>Date</span>
                   
                 </div>
                 <div className='flex justify-between'>
-                  <span>$0.00</span>
+                  <span>{items.price}</span>
                   <button className='bg-blue-600 text-white text-sm px-5 py-2 rounded-full'>Add to Cart</button>
                   
                  
                 </div>
+                </div>
+
+             
               </div>
             </div>
+                )
+            })}
           </div>
     
         

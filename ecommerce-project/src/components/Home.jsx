@@ -11,8 +11,20 @@ const Home = () => {
     section.scrollIntoView({ behavior: "smooth" });
   };
   const [scroll, setScroll] = useState(false);
-  const [cart,showCart]=useState(false);
-  const[wishlist,showWishlist]=useState(false)
+  const [cart,showCart]=useState(false); 
+  const[wishlist,showWishlist]=useState(false);
+  const [cartItems,setCartItems]=useState([]);
+  const [wislistItems,setWishlistItems]=useState([]);
+
+  const addToWishlist=(product)=>{
+    setWishlistItems([...wislistItems,product])
+  }
+
+  const addToCart=(product)=>{
+      setCartItems([...cartItems,product])
+  }
+
+
 
   const handleShowCart=()=>{
     showCart(!cart)
@@ -40,9 +52,9 @@ const Home = () => {
         handleShowWishlist={handleShowWishlist}
       ></Navbar>
       <Banner />
-      <Products search={search} />
-      <Cart cart={cart} showCart={showCart} handleShowCart={handleShowCart}/>
-      <Wishlist  wishlist={wishlist} handleShowWishlist={handleShowWishlist}/>
+      <Products search={search} addToCart={addToCart} addToWishlist={addToWishlist} />
+      <Cart cart={cart} showCart={showCart} handleShowCart={handleShowCart} cartItems={cartItems}/>
+      <Wishlist  wishlist={wishlist} handleShowWishlist={handleShowWishlist } wishlistItems={wislistItems}/>
     </div>
   );
 };
