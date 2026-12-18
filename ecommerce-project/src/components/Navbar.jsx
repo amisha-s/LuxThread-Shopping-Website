@@ -4,7 +4,7 @@ import { IoSearch } from "react-icons/io5";
 import { GoHeartFill } from "react-icons/go";
 import { HiShoppingBag } from "react-icons/hi2";
 
-const Navbar = ({handleScroll , setSearch , scroll}) => {
+const Navbar = ({handleScroll , setSearch , scroll,handleShowCart , handleShowWishlist}) => {
   return (
    <header className={`bg-white fixed top-0 left-0 right-0 ${scroll ? 'shadow-lg' : '' }`}>
     <nav className='max-w-[1400px] mx-auto px-10 h-[14vh] flex items-center justify-between'>
@@ -20,11 +20,11 @@ const Navbar = ({handleScroll , setSearch , scroll}) => {
                 </button>
 
             </div>
-            <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative '>
+            <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative ' onClick={handleShowWishlist}>
                 <GoHeartFill/>
                 <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-3 border-2 border-white'>1</span>
             </button>
-            <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative' >
+            <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative' onClick={handleShowCart} >
                 <HiShoppingBag />
                  <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-4 border-2 border-white'>1</span>
             </button>

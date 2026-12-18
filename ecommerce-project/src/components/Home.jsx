@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import Banner from "./Banner";
 import Products from "./Products.jsx";
+import Cart from "./Cart.jsx";
+import Wishlist from "./Wishlist.jsx";
 
 const Home = () => {
   const handleScroll = () => {
@@ -9,6 +11,16 @@ const Home = () => {
     section.scrollIntoView({ behavior: "smooth" });
   };
   const [scroll, setScroll] = useState(false);
+  const [cart,showCart]=useState(false);
+  const[wishlist,showWishlist]=useState(false)
+
+  const handleShowCart=()=>{
+    showCart(!cart)
+    
+  }
+  const handleShowWishlist=()=>{
+    showWishlist(!wishlist)
+  }
 
   useEffect(() => {
     const changeNavigation = () => {
@@ -24,9 +36,13 @@ const Home = () => {
         handleScroll={handleScroll}
         setSearch={setSearch}
         scroll={scroll}
+        handleShowCart={handleShowCart}
+        handleShowWishlist={handleShowWishlist}
       ></Navbar>
       <Banner />
       <Products search={search} />
+      <Cart cart={cart} showCart={showCart} handleShowCart={handleShowCart}/>
+      <Wishlist  wishlist={wishlist} handleShowWishlist={handleShowWishlist}/>
     </div>
   );
 };
