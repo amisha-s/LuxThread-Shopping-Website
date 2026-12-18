@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Navbar from './Navbar'
 import Banner from './Banner'
 import Products from './Products.jsx'
@@ -8,11 +8,12 @@ const Home = () => {
     const section=document.getElementById('product-section');
     section.scrollIntoView({behavior:'smooth'});
   }
+  const [search,setSearch]=useState('');
   return (
     <div>
-      <Navbar handleScroll={handleScroll}></Navbar>
+      <Navbar handleScroll={handleScroll} setSearch={setSearch}></Navbar>
       <Banner/>
-      <Products/>
+      <Products search={search} />
     </div>
   )
 }
