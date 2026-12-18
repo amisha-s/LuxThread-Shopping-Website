@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+
+.scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, newer Edge */
+}

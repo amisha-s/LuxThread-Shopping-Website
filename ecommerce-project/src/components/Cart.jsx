@@ -9,10 +9,10 @@ const Cart = ({cart, handleShowCart , cartItems}) => {
         <h3 className='text-3xl font-bold text-zinc-800 text-center'>Your Cart</h3>
       </div>
 
-      <div className='flex-1'>
-      { cartItems.map((item)=>{
+      <div className='flex-1 flex flex-col gap-2 overflow-y-auto scroll'>
+      { cartItems.map((item,index)=>{
         return(
-           <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
+           <div className={ `flex items-center  px-5 py-1 border-y-1 border-zinc-300 ${index % 2 ==0 ? 'bg-blue-100':'bg-white'}`}>
           <div className=' flex items-center  gap-3 w-20 h-20 '>
             <img src={item.image} className='w-full h-full object-contain'></img>
           </div>
@@ -23,8 +23,18 @@ const Cart = ({cart, handleShowCart , cartItems}) => {
                 <FaTrash/>
               </button>
             </div>
-            <div className='flex justify-between'>
-              <span>${item.price}</span>
+          
+              <div className="flex gap-2 justify-between">
+              {item.onSale && (
+                <span className="text-zinc-500 line-through font-semibold text-lg">
+                  ${item.oldPrice.toFixed(2)}
+                </span>
+              )}
+              <span className="text-red-600 font-semibold text-lg">
+                ${item.price.toFixed(2)}
+              </span>
+            
+
               <div className='flex gap-2 py-2'>
                 <button className='w-6 h-6 bg-blue-600 rounded-full text-white flex justify-center items-center text-[14px] cursor-pointer active:bg-blue-700'>
                 <FaMinus/>

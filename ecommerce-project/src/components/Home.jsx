@@ -17,10 +17,16 @@ const Home = () => {
   const [wislistItems,setWishlistItems]=useState([]);
 
   const addToWishlist=(product)=>{
-    setWishlistItems([...wislistItems,product])
+    setWishlistItems([...wislistItems, product])
   }
 
   const addToCart=(product)=>{
+    const duplicateElement=cartItems.find(item=>item.id==product.id)
+
+    if(duplicateElement){
+      alert("Product is already added")
+      return
+    }
       setCartItems([...cartItems,product])
   }
 
