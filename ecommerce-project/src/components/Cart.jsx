@@ -115,7 +115,7 @@ const Cart = ({
         </button>
         <button
           className={` text-white flex-1 h-[7vh] ${cartItems.length == 0 ? "bg-gray-400" : "bg-blue-600"}`}
-          disabled={cartItems.length === 0}
+          disabled={cartItems.length === 0} onClick={()=>setOrderTotal(true)}
         >
           Checkout
         </button>

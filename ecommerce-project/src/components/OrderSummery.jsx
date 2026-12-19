@@ -1,6 +1,6 @@
 import React from 'react'
 
-const OrderSummery = ({cartItems,subTotal,shippingFee, totalOrder , totalItems}) => {
+const OrderSummery = ({cartItems,subTotal,shippingFee, totalOrder , totalItems, setOrderTotal}) => {
   return (
   <section className="fixed inset-0 z-100 flex items-center justify-center bg-black/95">
   <div className="w-[600px] rounded-lg bg-zinc-100 p-8 text-zinc-800">
@@ -27,7 +27,7 @@ const OrderSummery = ({cartItems,subTotal,shippingFee, totalOrder , totalItems})
     </div>
     <div className='flex gap-5 mt-5'>
         <button className="bg-zinc-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg">Place Order</button>
-        <button className="bg-blue-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg">Close</button>
+        <button className="bg-blue-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg" onClick={()=>setOrderTotal(false)}>Close</button>
     </div>
   </div>
 </section>

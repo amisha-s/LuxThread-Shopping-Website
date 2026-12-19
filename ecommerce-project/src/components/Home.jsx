@@ -109,7 +109,7 @@ const Home = () => {
       />
 
       {
-        (orderTotal) && <OrderSummery cartItems={cartItems} shippingFee={shippingFee} totalOrder={totalOrder} totalItems={totalItems}/>
+        (orderTotal) && <OrderSummery cartItems={cartItems} shippingFee={shippingFee} totalOrder={totalOrder} totalItems={totalItems} setOrderTotal={setOrderTotal}/>
       }
     </div>
   );
