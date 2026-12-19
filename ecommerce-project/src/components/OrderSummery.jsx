@@ -26,8 +26,8 @@ const OrderSummery = ({cartItems,subTotal,shippingFee, totalOrder , totalItems, 
       <span className='text-xl'>${totalOrder}</span>
     </div>
     <div className='flex gap-5 mt-5'>
-        <button className="bg-zinc-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg">Place Order</button>
-        <button className="bg-blue-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg" onClick={()=>setOrderTotal(false)}>Close</button>
+        <button className="bg-zinc-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg">Close</button>
+        <button className="bg-blue-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg" onClick={()=>setOrderTotal(false)}></button>
     </div>
   </div>
 </section>
