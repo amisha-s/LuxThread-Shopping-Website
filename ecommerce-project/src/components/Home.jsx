@@ -4,6 +4,7 @@ import Banner from "./Banner";
 import Products from "./Products.jsx";
 import Cart from "./Cart.jsx";
 import Wishlist from "./Wishlist.jsx";
+import OrderSummery from "./OrderSummery.jsx";
 
 const Home = () => {
   const handleScroll = () => {
@@ -11,34 +12,57 @@ const Home = () => {
     section.scrollIntoView({ behavior: "smooth" });
   };
   const [scroll, setScroll] = useState(false);
-  const [cart,showCart]=useState(false); 
-  const[wishlist,showWishlist]=useState(false);
-  const [cartItems,setCartItems]=useState([]);
-  const [wislistItems,setWishlistItems]=useState([]);
+  const [cart, showCart] = useState(false);
+  const [wishlist, showWishlist] = useState(false);
+  const [cartItems, setCartItems] = useState([]);
+  const [wislistItems, setWishlistItems] = useState([]);
+  const [orderTotal,setOrderTotal]=useState(false)
 
-  const addToWishlist=(product)=>{
-    setWishlistItems([...wislistItems, product])
-  }
+  const addToWishlist = (product) => {
+    setWishlistItems([...wislistItems, product]);
+  };
 
-  const addToCart=(product)=>{
-    const duplicateElement=cartItems.find(item=>item.id==product.id)
+  const addToCart = (product) => {
+    const duplicateElement = cartItems.find((item) => item.id == product.id);
 
-    if(duplicateElement){
-      alert("Product is already added")
-      return
+    if (duplicateElement) {
+      alert("Product is already added");
+      return;
     }
-      setCartItems([...cartItems,product])
+    setCartItems([...cartItems, { ...product, quantity: 1 }]);
+  };
+
+  const incrementQuantity=(product)=>{
+    setCartItems(cartItems.map(item=>
+      item.id==product.id ? {...item , quantity: item.quantity+1} : item
+    ))
   }
 
-
-
-  const handleShowCart=()=>{
-    showCart(!cart)
-    
+  const decrementQuantity=(product)=>{
+    setCartItems(cartItems.map(item=>{
+      return(
+        
+        item.id===product.id && item.quantity>1  ? {...item,quantity:item.quantity-1}: item
+      )
+    }))
   }
-  const handleShowWishlist=()=>{
-    showWishlist(!wishlist)
-  }
+
+  const subTotal = cartItems.reduce((acc,item)=>acc + item.price * item.quantity,0)
+
+  const totalItems=cartItems.reduce((acc,item)=>acc+item.quantity,0)
+  const shippingFee=totalItems*2;
+  const totalOrder = subTotal + shippingFee
+
+  const removeItem = (product) => {
+    setCartItems(cartItems.filter((item) => item.id !== product.id));
+  };
+
+  const handleShowCart = () => {
+    showCart(!cart);
+  };
+  const handleShowWishlist = () => {
+    showWishlist(!wishlist);
+  };
 
   useEffect(() => {
     const changeNavigation = () => {
@@ -56,11 +80,37 @@ const Home = () => {
         scroll={scroll}
         handleShowCart={handleShowCart}
         handleShowWishlist={handleShowWishlist}
+        cartItems={cartItems}
+        totalItems={totalItems}
       ></Navbar>
       <Banner />
-      <Products search={search} addToCart={addToCart} addToWishlist={addToWishlist} />
-      <Cart cart={cart} showCart={showCart} handleShowCart={handleShowCart} cartItems={cartItems}/>
-      <Wishlist  wishlist={wishlist} handleShowWishlist={handleShowWishlist } wishlistItems={wislistItems}/>
+      <Products
+        search={search}
+        addToCart={addToCart}
+        addToWishlist={addToWishlist}
+      />
+      <Cart
+        cart={cart}
+        showCart={showCart}
+        handleShowCart={handleShowCart}
+        cartItems={cartItems}
+        removeItem={removeItem}
+        incrementQuantity={incrementQuantity}
+        decrementQuantity={decrementQuantity}
+        subTotal={subTotal}
+        totalOrder={totalOrder}
+        shippingFee={shippingFee}
+        setOrderTotal={setOrderTotal}
+      />
+      <Wishlist
+        wishlist={wishlist}
+        handleShowWishlist={handleShowWishlist}
+        wishlistItems={wislistItems}
+      />
+
+      {
+        (orderTotal) && <OrderSummery cartItems={cartItems} shippingFee={shippingFee} totalOrder={totalOrder} totalItems={totalItems}/>
+      }
     </div>
   );
 };

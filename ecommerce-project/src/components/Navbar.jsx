@@ -4,9 +4,9 @@ import { IoSearch } from "react-icons/io5";
 import { GoHeartFill } from "react-icons/go";
 import { HiShoppingBag } from "react-icons/hi2";
 
-const Navbar = ({handleScroll , setSearch , scroll,handleShowCart , handleShowWishlist}) => {
+const Navbar = ({handleScroll , setSearch , scroll,handleShowCart , handleShowWishlist , cartItems,totalItems}) => {
   return (
-   <header className={`bg-white fixed top-0 left-0 right-0 ${scroll ? 'shadow-lg' : '' }`}>
+   <header className={`bg-white fixed top-0 left-0 right-0 z-30 ${scroll ? 'shadow-lg' : '' }`}>
     <nav className='max-w-[1400px] mx-auto px-10 h-[14vh] flex items-center justify-between'>
         <a href='#' className='w-15 h-15 bg-zinc-100 flex rounded-full p-2'>
             <img src={Logo} alt='logo' className='w-full h-full object-contain'></img>
@@ -22,11 +22,11 @@ const Navbar = ({handleScroll , setSearch , scroll,handleShowCart , handleShowWi
             </div>
             <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative ' onClick={handleShowWishlist}>
                 <GoHeartFill/>
-                <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-3 border-2 border-white'>1</span>
+                <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-3 border-2 border-white'></span>
             </button>
             <button className='text-[1.7rem] text-zinc-800 cursor-pointer relative' onClick={handleShowCart} >
                 <HiShoppingBag />
-                 <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-4 border-2 border-white'>1</span>
+                 <span className=' flex justify-center items-center bg-red-600 rounded-full text-white w-5 h-5 text-[14px] absolute top-6 right-4 border-2 border-white'>{totalItems}</span>
             </button>
         </div>
     </nav>
