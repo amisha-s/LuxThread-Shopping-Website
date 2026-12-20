@@ -2,7 +2,7 @@ import React from 'react'
 import Sweater from "../assets/sweater.png"
 import { FaMinus, FaPlus, FaTrash } from "react-icons/fa";
 
-const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
+const Wishlist = ({wishlist,handleShowWishlist , wishlistItems , addToCart , clearWishlist}) => {
   return (
       <div className={`flex flex-col justify-between gap-5 bg-zinc-100 fixed top-0 right-0 bottom-0 z-40 left-auto border-l border-zinc-300 w-[400px] py-7 ${wishlist ? 'fixed':'hidden'}`} >
           <div className='px-10'>
@@ -25,7 +25,7 @@ const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
                 </div>
                 <div className='flex justify-between'>
                   <span>{items.price}</span>
-                  <button className='bg-blue-600 text-white text-sm px-5 py-2 rounded-full'>Add to Cart</button>
+                  <button className='bg-blue-600 text-white text-sm px-5 py-2 rounded-full' onClick={()=>addToCart(items)}>Add to Cart</button>
                   
                  
                 </div>
@@ -42,7 +42,7 @@ const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
     
           <div className='flex gap-2 px-10'>
             <button className='bg-blue-600 text-white flex-1 h-[7vh] ' onClick={handleShowWishlist }>Close</button>
-            <button className='bg-blue-600 text-white flex-1 h-[7vh]'>Checkout</button>
+            <button className='bg-blue-600 text-white flex-1 h-[7vh]' onClick={clearWishlist}>Clear All</button>
           </div>
         </div>  
   )

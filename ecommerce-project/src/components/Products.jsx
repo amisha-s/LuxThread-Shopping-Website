@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import products from "./products.js";
 import { GoHeartFill } from "react-icons/go";
 
-const Products = ({ search, addToCart, addToWishlist }) => {
+const Products = ({ search, addToCart, addToWishlist , wishlistItems }) => {
   const categories = ["All", "Men", "Women", "Kids", "New Arrival", "On-Sale"];
   const [active, setActive] = useState("All");
   const renderCategories = categories.map((item) => {
@@ -37,7 +37,9 @@ const Products = ({ search, addToCart, addToWishlist }) => {
       >
         <div>
           <div className="flex justify-between">
-            <button className="text-zinc-300 text-3xl" onClick={()=>addToWishlist(clothes)}>
+            <button className={` text-3xl ${wishlistItems.find(item=>item.id==clothes.id)? 'bg-red-600' : 'text-zinc-300'}`} 
+            onClick={()=>addToWishlist(clothes)}>
+              
               <GoHeartFill />
             </button>
             {(clothes.onSale || clothes.NewArrival) && (
