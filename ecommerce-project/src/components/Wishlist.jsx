@@ -10,9 +10,9 @@ const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
           </div>
     
           <div className='flex-1'>
-            {wishlistItems.map((items)=>{
+            {wishlistItems.map((items,index)=>{
                 return(
-                    <div className=' flex items-center bg-white px-5 py-1 border-y-1 border-zinc-300'>
+                    <div className={ `flex items-center px-5 py-1 border-y-1 border-zinc-300 ${index % 2==0 ? 'bg-blue-100' : 'bg-white'}`}>
               <div className=' flex items-center  gap-3 w-20 h-20 '>
                 <img src={items.image} className='w-full h-full object-contain'></img>
               </div>
@@ -20,7 +20,7 @@ const Wishlist = ({wishlist,handleShowWishlist , wishlistItems}) => {
                 <div>
                        <div className='flex justify-between'>
                   <h4 className='font-semibold text-zinc-800 text-lg flex justify-center'>{items.name}</h4>
-                  <span>Date</span>
+                  <span>{items.addDate}</span>
                   
                 </div>
                 <div className='flex justify-between'>

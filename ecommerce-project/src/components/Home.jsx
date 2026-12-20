@@ -5,6 +5,7 @@ import Products from "./Products.jsx";
 import Cart from "./Cart.jsx";
 import Wishlist from "./Wishlist.jsx";
 import OrderSummery from "./OrderSummery.jsx";
+import OrderPlace from "./OrderPlace.jsx";
 
 const Home = () => {
   const handleScroll = () => {
@@ -17,9 +18,17 @@ const Home = () => {
   const [cartItems, setCartItems] = useState([]);
   const [wislistItems, setWishlistItems] = useState([]);
   const [orderTotal,setOrderTotal]=useState(false)
+  const [orderPlaced,setOrderPlaced]=useState(false)
 
   const addToWishlist = (product) => {
-    setWishlistItems([...wislistItems, product]);
+    const duplicateElement=wislistItems.find((item)=>item.id==product.id)
+    if(duplicateElement){
+      setWishlistItems(wislistItems.filter((item)=>item.id!==product.id))
+    }else{
+      const addDate= new Date().toLocaleDateString('en-GB')
+       setWishlistItems([...wislistItems, {...product,addDate}]);
+    }
+   
   };
 
   const addToCart = (product) => {
@@ -82,6 +91,7 @@ const Home = () => {
         handleShowWishlist={handleShowWishlist}
         cartItems={cartItems}
         totalItems={totalItems}
+        wislistItems={wislistItems}
       ></Navbar>
       <Banner />
       <Products
@@ -101,6 +111,7 @@ const Home = () => {
         totalOrder={totalOrder}
         shippingFee={shippingFee}
         setOrderTotal={setOrderTotal}
+        
       />
       <Wishlist
         wishlist={wishlist}
@@ -109,8 +120,12 @@ const Home = () => {
       />
 
       {
-        (orderTotal) && <OrderSummery cartItems={cartItems} shippingFee={shippingFee} totalOrder={totalOrder} totalItems={totalItems} setOrderTotal={setOrderTotal}/>
+        (orderTotal) && <OrderSummery cartItems={cartItems} shippingFee={shippingFee} totalOrder={totalOrder} totalItems={totalItems} setOrderTotal={setOrderTotal} setOrderPlaced={setOrderPlaced} setCartItems={setCartItems}/>
       }
+      {
+        (orderPlaced) && <OrderPlace setOrderPlaced={setOrderPlaced}/>
+      }
+     
     </div>
   );
 };
